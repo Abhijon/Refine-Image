@@ -1,21 +1,23 @@
 "use client"
-
+ 
 import { dataUrl, debounce, download, getImageSize } from '@/lib/utils'
 import { CldImage, getCldImageUrl } from 'next-cloudinary'
 import { PlaceholderValue } from 'next/dist/shared/lib/get-img-props'
 import Image from 'next/image'
 import React from 'react'
-
+ 
 const TransformedImage = ({ image, type, title, transformationConfig, isTransforming, setIsTransforming, hasDownload = false }: TransformedImageProps) => {
   const downloadHandler = (e: React.MouseEvent<HTMLButtonElement, MouseEvent>) => {
     e.preventDefault();
 
-    download(getCldImageUrl({
+    const url = getCldImageUrl({
       width: image?.width,
       height: image?.height,
-      src: image?.publicId,
+      src: image?.originalPublicId || image?.publicId,
       ...transformationConfig
-    }), title)
+    });
+
+    download(url, title);
   }
 
   return (
@@ -42,18 +44,19 @@ const TransformedImage = ({ image, type, title, transformationConfig, isTransfor
       </div>
 
       {image?.publicId && transformationConfig ? (
-        <div className="relative">
+        <div 
+          className="relative overflow-hidden rounded-[10px]"
+          style={{ aspectRatio: `${image.width} / ${image.height}` }}
+        >
           <CldImage 
-            width={getImageSize(type, image, "width")}
-            height={getImageSize(type, image, "height")}
-            src={image?.publicId}
+            width={image.width}
+            height={image.height}
+            src={image?.originalPublicId || image?.publicId}
             alt={image.title}
             sizes={"(max-width: 767px) 100vw, 50vw"}
             placeholder={dataUrl as PlaceholderValue}
-            className="transformed-image"
-            onLoad={() => {
-              setIsTransforming && setIsTransforming(false);
-            }}
+            className="transformed-image !object-contain !h-full !p-0"
+            onLoad={() => setIsTransforming && setIsTransforming(false)}
             onError={() => {
               debounce(() => {
                 setIsTransforming && setIsTransforming(false);

@@ -26,6 +26,8 @@ const ImageSchema = new Schema({
   transformationType: { type: String, required: true },
   publicId: { type: String, required: true },
   secureURL: { type: String, required: true },
+  originalPublicId: { type: String, required: true },
+  originalSecureURL: { type: String, required: true },
   width: { type: Number },
   height: { type: Number },
   config: { type: Object },
