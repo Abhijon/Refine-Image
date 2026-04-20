@@ -27,6 +27,8 @@ declare type AddImageParams = {
     height: number;
     config: any;
     secureURL: string;
+    originalPublicId: string;
+    originalSecureURL: string;
     transformationURL: string;
     aspectRatio: string | undefined;
     prompt: string | undefined;
@@ -46,6 +48,8 @@ declare type UpdateImageParams = {
     height: number;
     config: any;
     secureURL: string;
+    originalPublicId: string;
+    originalSecureURL: string;
     transformationURL: string;
     aspectRatio: string | undefined;
     prompt: string | undefined;
